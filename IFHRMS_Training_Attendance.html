@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IFHRMS Training Attendance - DT Madurai</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--ink:#10302b;--pri:#0e6b5c;--gold:#d9a441;--bg:#eef3f1;--card:#fff;--line:#c9d8d3;--bad:#b3392f;--mut:#5b716b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Noto Sans Tamil",system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:18px 20px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font:800 22px/1.2 "Baloo Thambi 2",sans-serif}
+header p{margin:2px 0 0;color:#b9d3cc;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font:600 18px "Baloo Thambi 2",sans-serif;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+button{font:600 15px "Noto Sans Tamil",sans-serif;padding:11px 18px;border:0;border-radius:6px;background:var(--pri);color:#fff;cursor:pointer}
+button.alt{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+button:disabled{opacity:.5;cursor:wait}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.req{color:var(--bad)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:600;font-size:12px}
+.pill.ok{background:#d8f0e6;color:#0b5a46}.pill.no{background:#fbe0dc;color:#9b2d24}.pill.ad{background:#e2e9fb;color:#2b4c9b}
+tr.miss td{background:#fff6f4}
+.bad{border-color:var(--bad)!important;background:#fff4f2}
+.err{color:var(--bad);font-size:13px;margin-top:8px;min-height:18px}
+.warn{background:#fff6dd;border:1px solid var(--gold);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13px}
+.adm{background:#e7eefc;border:1px solid #6c8fd6;color:#1f3a7a;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13px}
+canvas#sig{width:100%;height:150px;border:2px dashed var(--pri);border-radius:8px;background:#fbfdfc;touch-action:none;display:block}
+.qrwrap{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+#qr{padding:14px;background:#fff;border:3px solid var(--ink);border-radius:10px;line-height:0;display:inline-block}
+#qr img{width:260px;height:260px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px;width:294px;max-width:100%}
+.bar i{display:block;height:100%;width:100%;background:var(--gold)}
+.count{font:800 96px/1 "Baloo Thambi 2",sans-serif;color:var(--pri)}
+.cl{color:var(--mut);font-size:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.stat b{font:800 22px "Baloo Thambi 2",sans-serif;display:block;color:var(--pri)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:900px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#e3eeea}
+td img{height:34px;display:block}
+.done{text-align:center;padding:30px 10px}
+.tick{width:84px;height:84px;border-radius:50%;background:var(--pri);margin:0 auto 12px;display:grid;place-items:center;animation:pop .45s ease-out}
+.tick svg{width:44px;height:44px;stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+#fsx{display:none}
+body.fs header,body.fs .noprint,body.fs .tabs{display:none!important}
+body.fs{background:#fff}body.fs main{max-width:none}body.fs .card{border:0}
+body.fs .qrwrap{justify-content:center}
+body.fs #qr img{width:min(76vh,86vw);height:auto}
+body.fs .bar{width:min(76vh,86vw);height:14px}
+body.fs #fsx{display:block;position:fixed;top:10px;right:10px;z-index:9}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.count{font-size:72px}}
+@media(prefers-reduced-motion:reduce){.tick{animation:none}}
+@page{size:A4 landscape;margin:10mm}
+@media print{table{min-width:0;font-size:11px}tr{page-break-inside:avoid}.tw{overflow:visible}.noprint,header button{display:none!important}body{background:#fff}.card{border:0}#posterBox{display:none}}
+</style></head><body>
+<header><h1>IFHRMS பயிற்சி வருகைப் பதிவு</h1><p>District Treasury, Madurai · Monthly IFHRMS Update Training</p></header>
+<main id="app"></main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbwD964xNlq4EuWdAs-31ept-Z270KMpawE3l1iDKHzkLhbXsqmj3cFcq0_9nPIyeNRCeQ/exec";
+/* Phone-ல் திறக்கும் public (https) முகவரி. எ.கா. "https://username.github.io/ifhrms/IFHRMS_Training_Attendance.html"
+   காலியாக இருந்தால், இப்போது திறந்துள்ள page முகவரியே QR-ல் போகும் (https-ல் host செய்திருந்தால் போதும்). */
+const PUBLIC_URL="";
+const $=s=>document.querySelector(s), P=new URLSearchParams(location.search), SID=P.get('s');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dmy=d=>d.split('-').reverse().join('-');
+const ready=()=>API.startsWith('http');
+const TICK='<div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+function devId(){let d=localStorage.getItem('ifhrms_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'');localStorage.setItem('ifhrms_dev',d)}return d}
+const DEV=devId();
+async function hmac(k,v){const e=new TextEncoder(),ck=await crypto.subtle.importKey('raw',e.encode(k),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return[...new Uint8Array(await crypto.subtle.sign('HMAC',ck,e.encode(v)))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+SID?attendee():admin();
+
+/* ---------- ATTENDEE (QR scan) ---------- */
+async function attendee(){
+ const T=P.get('t')||'IFHRMS Training', D=P.get('d')||'';
+ const AK=P.get('m')==='1'?localStorage.getItem('ifhrms_ak'):null, BY=localStorage.getItem('ifhrms_by')||'Admin';
+ const msg=(h,b)=>$('#app').innerHTML=`<div class="card done"><h2>${h}</h2><div class="cl">${b}</div></div>`;
+ if(!ready())return msg('Setup pending','Apps Script URL அமைக்கப்படவில்லை.');
+ let pass=null;
+ if(!AK){
+  const done=localStorage.getItem('ifhrms_done_'+SID);
+  if(done)return msg('ஏற்கனவே பதிவு செய்யப்பட்டது',esc(done)+'<br>இந்த phone-ல் இந்த session-க்கு ஒருவர் மட்டுமே பதிவு செய்ய முடியும்.<br>One phone = one attendee.');
+  msg('சரிபார்க்கிறது...','Checking QR...');
+  pass=await getPass();
+  if(pass==='net')return msg('Network பிழை','Internet சரிபார்த்து, screen-ல் உள்ள QR-ஐ மீண்டும் scan செய்யவும்.');
+  if(!pass.ok)return msg('⏱ QR காலாவதியானது','Training hall screen-ல் தெரியும் <b>புதிய QR</b>-ஐ நேரடியாக scan செய்யவும்.<br>This QR has expired. Scan the live QR on the screen.');
+ }
+ form(T,D,AK,BY,pass);
+}
+async function getPass(){
+ const ck='ifhrms_pass_'+SID, tk=P.get('tk');
+ if(tk){
+  let r;try{r=await jp({act:'pass',s:SID,iv:P.get('iv')||'',k:P.get('k')||'',tk,dev:DEV},10000)}catch(_){return 'net'}
+  history.replaceState(null,'',location.pathname+'?s='+encodeURIComponent(SID)+'&t='+encodeURIComponent(P.get('t')||'')+'&d='+encodeURIComponent(P.get('d')||''));
+  if(r.ok){sessionStorage.setItem(ck,JSON.stringify(r));return r}
+  return{err:r.err||'exp'};
+ }
+ try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&c.ok&&c.dev===DEV)return c}catch(_){}
+ return{err:'exp'};
+}
+function form(T,D,AK,BY,pass){
+ const saved=AK?{}:JSON.parse(localStorage.getItem('ifhrms_me')||'{}');
+ $('#app').innerHTML=`${AK?`<div class="adm">🛡 <b>Admin Entry</b> · ${esc(BY)} · யாருக்கு வேண்டுமானாலும் பதிவு செய்யலாம் <button class="alt" id="ax" type="button" style="padding:4px 10px;font-size:12px;margin-left:6px">Admin mode நிறுத்து</button></div>`:''}
+ <div class="card" id="box"><h2>${esc(T)}</h2><div class="cl">${D?dmy(D):''}</div>
+ <label>DDO Code <span class="req">*</span></label><input id="ddo" value="${esc(saved.ddo)}" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="எ.கா. 07010001"><div class="cl" id="dnote" style="min-height:18px"></div>
+ <label>Office Name <span class="req">*</span></label><input id="office" value="" placeholder="DDO Code கொடுத்தால் தானாக வரும்">
+ <div class="g2"><div><label>Employee Name <span class="req">*</span></label><input id="name" value="${esc(saved.name)}"></div>
+ <div><label>Employee ID <span class="req">*</span></label><input id="eid" value="${esc(saved.eid)}" autocomplete="off"></div>
+ <div><label>Role <span class="req">*</span></label><select id="role"><option value="">தேர்வு செய்க / Select</option><option value="HR">HR</option><option value="Finance">Finance</option><option value="Both">HR &amp; Finance (Both)</option></select></div>
+ <div><label>Mobile Number <span class="req">*</span></label><input id="mob" value="${esc(saved.mob)}" inputmode="numeric" maxlength="10"></div></div>
+ <label>Office Mail <span class="req">*</span></label><input id="mail" type="email" value="${esc(saved.mail)}">
+ <label>Signature (விரலால் கையொப்பமிடவும்) <span class="req">*</span></label><canvas id="sig" width="600" height="200"></canvas>
+ <div style="margin-top:8px"><button class="alt" id="clr" type="button">Clear</button></div>
+ <div class="err" id="err"></div><button id="go" style="width:100%">வருகை பதிவு செய் / Submit</button></div>`;
+ if(AK)$('#ax').onclick=()=>{localStorage.removeItem('ifhrms_ak');location.href=location.pathname};
+ $('#role').value=saved.role||'';
+ const nd=s=>{s=String(s).replace(/\D/g,'');return s.length===7?'0'+s:s};
+ const lk=async()=>{const v=$('#ddo').value.replace(/\D/g,''),n=$('#dnote');$('#ddo').classList.remove('bad');
+  if(v.length!==8){$('#office').value='';n.textContent='';return}
+  n.textContent='சரிபார்க்கிறது...';
+  try{const m=await jp({act:'ddo',code:v},6000);
+   if($('#ddo').value.replace(/\D/g,'')!==v)return;
+   if(m.found){$('#office').value=m.office;n.style.color='#0b5a46';n.textContent='✔ DDO Code சரி · Office Name-ஐ சரிபார்க்கவும் (பள்ளி/அலுவலகப் பெயர்)'}
+   else{$('#office').value='';n.style.color='#b3392f';n.textContent=m.err==='nomaster'?'DDO பட்டியல் அமைக்கப்படவில்லை (Admin)':'✘ இந்த DDO Code பட்டியலில் இல்லை'}
+  }catch(_){n.textContent=''}};
+ $('#ddo').oninput=lk;if((saved.ddo||'').length===8)lk();
+ const c=$('#sig'),x=c.getContext('2d');let dr=false,inked=false;
+ x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#10302b';
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pt(e))};
+ c.onpointermove=e=>{if(!dr)return;x.lineTo(...pt(e));x.stroke();inked=true};
+ c.onpointerup=c.onpointercancel=()=>dr=false;
+ $('#clr').onclick=()=>{x.clearRect(0,0,c.width,c.height);inked=false};
+ $('#go').onclick=async()=>{
+  const v=k=>$('#'+k).value.trim(), err=m=>$('#err').textContent=m;
+  const d={s:SID,t:T,ddo:nd(v('ddo')),office:v('office'),name:v('name'),id:v('eid'),role:v('role'),mail:v('mail'),mobile:v('mob'),
+   dev:DEV,pass:pass?pass.pass:'',exp:pass?pass.exp:'',key:AK||'',by:AK?BY:''};
+  ['ddo','office','name','eid','role','mob','mail','sig'].forEach(k=>$('#'+k).classList.remove('bad'));
+  const bad=(k,m)=>{$('#'+k).classList.add('bad');$('#'+k).scrollIntoView({block:'center'});if(k!=='sig'&&k!=='role')$('#'+k).focus();return err(m)};
+  if(!d.ddo)return bad('ddo','DDO Code கட்டாயம் / required.');
+  if(!/^\d{8}$/.test(d.ddo))return bad('ddo','DDO Code சரியாக 8 இலக்கம் இருக்க வேண்டும்.');
+  let m;try{m=await jp({act:'ddo',code:d.ddo},6000)}catch(_){return err('Network பிழை. Internet சரிபார்க்கவும்.')}
+  if(m.err==='nomaster')return bad('ddo','DDO பட்டியல் அமைக்கப்படவில்லை (Admin-ஐத் தொடர்பு கொள்ளவும்).');
+  if(!m.found)return bad('ddo','இந்த DDO Code பட்டியலில் இல்லை. சரிபார்க்கவும்.');
+  if(!d.office){d.office=m.office;$('#office').value=m.office}
+  if(!d.name)return bad('name','Employee Name கட்டாயம் / required.');
+  if(!d.id)return bad('eid','Employee ID கட்டாயம் / required.');
+  if(!d.role)return bad('role','Role தேர்வு செய்யவும் (HR / Finance / Both).');
+  if(!/^[6-9]\d{9}$/.test(d.mobile))return bad('mob','சரியான 10 இலக்க Mobile Number கொடுக்கவும்.');
+  if(!/^\S+@\S+\.\S+$/.test(d.mail))return bad('mail','சரியான Office Mail கொடுக்கவும்.');
+  if(!inked)return bad('sig','கையொப்பம் இடவும் / Please sign.');
+  d.sig=packSig(c);err('');$('#go').disabled=true;$('#go').textContent='சேமிக்கிறது... தயவுசெய்து காத்திருக்கவும்';
+  const HINT=' (Admin: Apps Script → Deploy → New deployment செய்து URL மாற்றவும்)';
+  const EM={dup:'இந்த Employee ID ஏற்கனவே இந்த session-ல் பதிவாகியுள்ளது.',
+   dev:'இந்த phone-ல் ஏற்கனவே வேறொருவர் பதிவு செய்துள்ளார். ஒரு phone-ல் ஒருவர் மட்டுமே பதிவு செய்ய முடியும். Treasury staff-ஐ அணுகவும்.',
+   pass:'நேரம் முடிந்தது / QR expired. Screen-ல் உள்ள புதிய QR-ஐ மீண்டும் scan செய்யவும்.',
+   key:'Admin Key தவறு. Admin page-ல் மீண்டும் Admin Entry திறக்கவும்.'};
+  const send=async()=>{
+   let pr;try{pr=await jp({act:'pre',s:SID,id:d.id,dev:DEV,pass:d.pass,exp:d.exp,key:d.key},8000)}catch(_){throw new Error('Network பிழை. Internet சரிபார்க்கவும்.')}
+   if(!pr.ok)throw new Error(pr.err==='dev'&&pr.name?EM.dev.replace('வேறொருவர்',pr.name):(EM[pr.err]||'சேமிக்க முடியவில்லை ('+pr.err+').'+HINT));
+   try{await fetch(API,{method:'POST',mode:'no-cors',body:JSON.stringify(d)})}
+   catch(e){throw new Error('Network பிழை. Internet சரிபார்க்கவும்.')}
+   let got=false;
+   for(let i=0;i<5;i++){
+    await new Promise(r=>setTimeout(r,1500));
+    try{const r=await jp({act:'chk',s:SID,id:d.id},6000);got=true;if(r.found)return true}catch(_){}
+   }
+   throw new Error(got?'Server-ல் சேமிக்கப்படவில்லை. மீண்டும் முயற்சிக்கவும்.'+HINT:'Server பதில் வரவில்லை.'+HINT);
+  };
+  try{
+   await send();
+   const okHtml=h=>`<div class="done">${TICK}<h2>வருகை பதிவு செய்யப்பட்டது</h2><div class="cl">${esc(d.name)} · ${esc(d.office)}${h}</div></div>`;
+   if(AK){$('#box').innerHTML=okHtml('<br><button id="nx" style="margin-top:16px">அடுத்த பதிவு / Next entry</button>');$('#nx').onclick=()=>form(T,D,AK,BY,pass);scrollTo(0,0)}
+   else{
+    localStorage.setItem('ifhrms_me',JSON.stringify({ddo:d.ddo,office:d.office,name:d.name,eid:d.id,role:d.role,mob:d.mobile,mail:d.mail}));
+    localStorage.setItem('ifhrms_done_'+SID,d.name);
+    $('#box').innerHTML=okHtml('<br>நன்றி! You may close this page.');
+   }
+  }catch(e){err(e.message.includes('Failed')?'Network பிழை. Internet சரிபார்க்கவும்.':e.message);$('#go').disabled=false;$('#go').textContent='வருகை பதிவு செய் / Submit'}
+ };
+}
+
+/* ---------- ADMIN (DT staff) ---------- */
+let rows=[],master=[],timer=null,view=1,rot=null,sessions=[],listed=false;
+const dlabel=s=>{const d=new Date(s+'T00:00:00');return dmy(s)+(isNaN(d)?'':' ('+d.toLocaleDateString('ta-IN',{weekday:'long'})+')')};
+async function loadList(pref){
+ const k=$('#rk').value.trim(),e=$('#rerr'),sel=$('#rs');
+ if(!k){e.textContent='Admin Key கொடுக்கவும்.';return}
+ if(!ready()){e.textContent='Apps Script URL set செய்யப்படவில்லை.';return}
+ e.textContent='Training பட்டியல் எடுக்கிறது...';
+ let r;try{r=await jp({act:'list',key:k},20000)}catch(_){e.textContent='Network பிழை.';return}
+ if(!r.ok||!Array.isArray(r.list)){e.textContent=r.err==='key'?'Admin Key தவறு.':'Apps Script பழைய version — புதிய Code.gs-ஐ deploy செய்யவும்.';return}
+ sessionStorage.setItem('ifk',k);sessions=r.list;listed=true;
+ const cur=pref||sel.value;
+ sel.innerHTML=r.list.map(x=>`<option value="${esc(x.s)}">${dlabel(x.s)} · ${esc(x.title||'Training')} · ${x.n} பேர்</option>`).join('');
+ if(cur&&!r.list.some(x=>x.s===cur))sel.insertAdjacentHTML('afterbegin',`<option value="${esc(cur)}">${dlabel(cur)} · இன்னும் பதிவு இல்லை</option>`);
+ if(!sel.options.length)sel.innerHTML='<option value="">இன்னும் எந்த training-ம் பதிவாகவில்லை</option>';
+ if(cur)sel.value=cur;
+ $('#tcount').textContent=r.list.length?`இதுவரை ${r.list.length} training நடந்துள்ளது · புதியது மேலே`:'';
+ e.textContent='';
+ if(sel.value)fetchRows(sel.value,k,true);else{rows=[];master=[];draw()}
+}
+function admin(){
+ const today=new Date().toISOString().slice(0,10), last=JSON.parse(localStorage.getItem('ifhrms_last')||'{}'), ifk=sessionStorage.getItem('ifk')||'';
+ $('#app').innerHTML=`${ready()?'':'<div class="warn noprint">⚠ Setup pending: file-ன் மேலே <b>API</b> variable-ல் Google Apps Script URL paste செய்யவும்.</div>'}
+ <div class="tabs noprint"><button class="on" id="t1">புதிய Session + QR</button><button id="t2">Attendance Report</button></div>
+ <section id="posterBox"><div class="card"><div class="noprint">
+  <div class="g2"><div><label>Training Title</label><input id="ttl" value="${esc(last.t||'IFHRMS Update Training')}"></div>
+  <div><label>Date</label><input id="dt" type="date" value="${esc(last.s||today)}"></div>
+  <div><label>QR மாறும் நேரம் (seconds, 5–300)</label><input id="iv" type="number" min="5" max="300" step="1" value="${esc(last.iv||15)}"></div>
+  <div><label>Admin Key</label><input id="qk" type="password" value="${esc(ifk)}" autocomplete="off"></div></div>
+  <div class="cl" style="margin-top:6px">QR மாறினாலும் பிரச்சனை இல்லை: scan செய்தவுடன் form திறக்கும், பிறகு fill செய்ய 20 நிமிடம் கிடைக்கும்.</div>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button id="mk">QR Start</button><button class="alt" id="stp" style="display:none">QR நிறுத்து</button></div>
+  <div class="err" id="qerr"></div></div>
+  <div id="qout" style="display:none;margin-top:10px"><div class="qrwrap"><div><div id="qr"></div><div class="bar"><i id="bar"></i></div><div class="cl" id="sec"></div></div>
+  <div><div class="cl" id="qtl"></div><div class="count" id="live">–</div><div class="cl">பதிவு செய்தவர்கள் / checked in</div>
+  <div class="noprint" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="alt" id="fs">Full screen (Projector)</button></div></div></div>
+  <div class="cl" style="margin-top:12px">Screen-ல் உள்ள QR-ஐ Scan செய்து Details நிரப்பவும் · Scan the QR on screen and fill your details</div></div>
+  <button id="fsx" class="alt">✕ வெளியேறு</button></div>
+  <div class="card noprint"><h2>Treasury Staff – நேரடி பதிவு (Admin Entry)</h2>
+  <div class="cl">Phone இல்லாதவர்களுக்கு, மேலே உள்ள Title/Date session-க்கு, உங்கள் phone-லிருந்து யாருக்கு வேண்டுமானாலும் பதிவு செய்யலாம். Admin Key தேவை. இந்த பதிவுகள் report-ல் "Admin: உங்கள் பெயர்" என்று காட்டும்.</div>
+  <div class="g2"><div><label>உங்கள் பெயர் (Staff Name)</label><input id="by" value="${esc(localStorage.getItem('ifhrms_by')||'')}"></div></div>
+  <div style="margin-top:12px"><button id="ae">Admin Entry திற</button></div><div class="err" id="aerr"></div></div></section>
+ <section id="reportBox" style="display:none"><div class="card"><div class="noprint g2">
+  <div><label>Admin Key</label><input id="rk" type="password" value="${esc(ifk)}" autocomplete="off"></div>
+  <div><label>நடந்த Training-ஐ தேர்வு செய்க</label><select id="rs"><option value="">Admin Key கொடுத்து 🔄 அழுத்தவும்</option></select></div></div>
+  <div class="cl noprint" id="tcount" style="margin-top:6px"></div>
+  <div class="noprint" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button id="ld">🔄 Refresh</button>
+  <button class="alt" id="csv">Excel/CSV</button><button class="alt" id="pr">Print</button>
+  <label style="margin:0 0 0 6px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="lv" style="width:auto"> Live (30s)</label></div>
+  <div class="tabs noprint" style="margin:14px 0 0"><button class="on" id="v1">வருகைப் பதிவு (Signature)</button><button id="v2">DDO நிலை (வந்தவர் / வராதவர்)</button></div>
+  <div class="err" id="rerr"></div><h2 id="rt" style="margin-top:8px"></h2><div class="stats" id="st"></div>
+  <div class="noprint" style="margin-bottom:10px"><input id="q" placeholder="Search: DDO Code / Office Name / Employee Name"></div>
+  <div class="noprint" id="f1" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"><select id="rf" style="flex:1;min-width:160px"><option value="">எல்லா Role / All</option><option value="HR">HR</option><option value="Finance">Finance</option><option value="Both">Both</option></select><select id="ef" style="flex:1;min-width:160px"><option value="">Self + Admin entry</option><option value="S">Self மட்டும்</option><option value="A">Admin entry மட்டும்</option></select></div>
+  <div class="noprint" id="f2" style="display:none;margin-bottom:10px;gap:8px;flex-wrap:wrap"><select id="sf" style="flex:1;min-width:160px"><option value="">எல்லா DDO / All</option><option value="A">வந்தவர்கள் மட்டும்</option><option value="N">வராதவர்கள் மட்டும்</option></select><select id="tf" style="flex:1;min-width:160px"><option value="">எல்லா Treasury</option></select></div>
+  <div class="tw" id="w1"><table><thead><tr><th>#</th><th>DDO Code</th><th>Office Name</th><th>Employee Name</th><th>Emp ID</th><th>Role</th><th>Office Mail</th><th>Mobile</th><th>Signature</th><th>Entry</th><th>Time</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="tw" id="w2" style="display:none"><table><thead><tr><th>#</th><th>DDO Code</th><th>Office Name</th><th>Treasury</th><th>நிலை</th><th>HR</th><th>Finance</th><th>கலந்துகொண்டவர்கள்</th></tr></thead><tbody id="tb2"></tbody></table></div></div></section>`;
+ const show=n=>{$('#posterBox').style.display=n==1?'':'none';$('#reportBox').style.display=n==2?'':'none';$('#t1').className=n==1?'on':'';$('#t2').className=n==2?'on':'';if(n==2&&!listed&&$('#rk').value.trim())loadList(JSON.parse(localStorage.getItem('ifhrms_last')||'{}').s)};
+ $('#t1').onclick=()=>show(1);$('#t2').onclick=()=>show(2);
+ const pageUrl=()=>(PUBLIC_URL||location.href).split('?')[0].split('#')[0];
+ const baseLink=(s,t)=>pageUrl()+'?s='+s+'&t='+encodeURIComponent(t)+'&d='+s;
+ const keyErr=r=>r.err==='key'?'Admin Key தவறு.':r.err==='net'?'Network பிழை.':'Apps Script பழைய version — புதிய Code.gs-ஐ deploy செய்யவும்.';
+ const stopRot=()=>{clearInterval(rot);rot=null};
+
+ $('#mk').onclick=async()=>{
+  const s=$('#dt').value,t=$('#ttl').value.trim(),k=$('#qk').value.trim(),qe=$('#qerr');
+  let iv=Math.round(+$('#iv').value||15);iv=Math.min(300,Math.max(5,iv));$('#iv').value=iv;
+  if(!s||!t)return qe.textContent='Title, Date கொடுக்கவும்.';
+  if(!k)return qe.textContent='Admin Key கொடுக்கவும் (QR உருவாக்க தேவை).';
+  if(!ready())return qe.textContent='Apps Script URL set செய்யப்படவில்லை.';
+  if(!/^https:\/\//.test(pageUrl()))return qe.innerHTML='⚠ இந்த page உங்கள் computer-ல் உள்ள file-ஆக (file://) திறக்கப்பட்டுள்ளது. Phone-ல் அந்த link திறக்காது.<br>GitHub Pages போன்ற https இடத்தில் host செய்த link-ல் திறக்கவும், அல்லது file-ன் மேலே <b>PUBLIC_URL</b>-ல் அந்த https link-ஐ கொடுக்கவும்.';
+  if(!(window.crypto&&crypto.subtle))return qe.textContent='இந்த page https வழியாக திறக்கப்பட வேண்டும் (Rotating QR-க்கு).';
+  qe.textContent='Loading...';$('#mk').disabled=true;
+  let r;try{r=await jp({act:'seed',s,key:k},10000)}catch(_){r={err:'net'}}
+  $('#mk').disabled=false;
+  if(!r.ok)return qe.textContent=keyErr(r);
+  qe.textContent='';stopRot();
+  sessionStorage.setItem('ifk',k);$('#rk').value=k;listed=false;
+  localStorage.setItem('ifhrms_last',JSON.stringify({s,t,iv}));
+  const off=r.now-Date.now(),seed=r.seed,base=baseLink(s,t);
+  $('#qr').innerHTML='';const qo=new QRCode($('#qr'),{text:base,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});
+  $('#qtl').innerHTML='<b>'+esc(t)+'</b> · '+dmy(s)+' · '+iv+'s QR';$('#qout').style.display='';$('#stp').style.display='';
+  let cur=-1,busy=false;
+  const step=async()=>{
+   const now=(Date.now()+off)/1000,slot=Math.floor(now/iv),left=iv-(now-slot*iv);
+   $('#bar').style.width=(left/iv*100)+'%';$('#sec').textContent=Math.ceil(left)+' விநாடியில் QR மாறும்';
+   if(slot===cur||busy)return;busy=true;
+   try{const tk=(await hmac(seed,iv+':'+slot)).slice(0,12);qo.makeCode(base+'&iv='+iv+'&k='+slot+'&tk='+tk);cur=slot}
+   catch(e){qe.textContent='QR உருவாக்க முடியவில்லை.';stopRot()}
+   busy=false};
+  step();rot=setInterval(step,250);poll(s,k);
+ };
+ $('#stp').onclick=()=>{stopRot();clearInterval(window.pl);$('#qout').style.display='none';$('#stp').style.display='none'};
+ const exitFs=()=>{document.body.classList.remove('fs');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+ $('#fs').onclick=()=>{document.body.classList.add('fs');document.documentElement.requestFullscreen?.().catch(()=>{})};
+ $('#fsx').onclick=exitFs;
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('fs')});
+
+ $('#ae').onclick=async()=>{
+  const s=$('#dt').value,t=$('#ttl').value.trim(),k=$('#qk').value.trim(),by=$('#by').value.trim(),ae=$('#aerr');
+  if(!s||!t)return ae.textContent='மேலே Title, Date கொடுக்கவும்.';
+  if(!k)return ae.textContent='மேலே Admin Key கொடுக்கவும்.';
+  if(!by)return ae.textContent='உங்கள் பெயர் கொடுக்கவும்.';
+  if(!/^https:\/\//.test(pageUrl()))return ae.textContent='Page https link-ல் திறக்கப்பட வேண்டும் (file:// இல்லை).';
+  ae.textContent='சரிபார்க்கிறது...';
+  let r;try{r=await jp({act:'seed',s,key:k},10000)}catch(_){r={err:'net'}}
+  if(!r.ok)return ae.textContent=keyErr(r);
+  localStorage.setItem('ifhrms_ak',k);localStorage.setItem('ifhrms_by',by);sessionStorage.setItem('ifk',k);
+  location.href=baseLink(s,t)+'&m=1';
+ };
+
+ $('#pr').onclick=()=>print();
+ $('#ld').onclick=()=>loadList();$('#rk').onchange=()=>loadList();
+ $('#rs').onchange=()=>fetchRows($('#rs').value,$('#rk').value,true);
+ $('#q').oninput=draw;$('#rf').onchange=draw;$('#ef').onchange=draw;$('#sf').onchange=draw;$('#tf').onchange=draw;
+ const setView=n=>{view=n;$('#v1').className=n==1?'on':'';$('#v2').className=n==2?'on':'';$('#w1').style.display=n==1?'':'none';$('#w2').style.display=n==2?'':'none';$('#f1').style.display=n==1?'flex':'none';$('#f2').style.display=n==2?'flex':'none';draw()};
+ $('#v1').onclick=()=>setView(1);$('#v2').onclick=()=>setView(2);
+ $('#lv').onchange=e=>{clearInterval(timer);if(e.target.checked)timer=setInterval(()=>{if(!document.hidden)fetchRows($('#rs').value,$('#rk').value)},30000)};
+ $('#csv').onclick=()=>{
+  if(!rows.length&&!master.length)return alert('முதலில் Report எடுக்கவும்.');
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"', tx=v=>'="'+String(v??'')+'"';
+  const tm=r=>{const d=new Date(r.time);return isNaN(d)?'':d.toLocaleString('en-IN')};
+  let h,body,name;
+  if(view==1){
+   h=['S.No','Session','Title','DDO Code','Office Name','Employee Name','Employee ID','Role','Office Mail','Mobile','Entered By','Time'];
+   body=rows.map((r,i)=>[i+1,$('#rs').value,r.title,tx(r.ddo),r.office,r.name,tx(r.id),r.role,r.mail,tx(r.mobile),r.by?'Admin: '+r.by:'Self',tm(r)]);name='Attendance';
+  }else{
+   h=['S.No','DDO Code','Office Name','DDO Name','Treasury','Status','HR','Finance','Attendees'];
+   body=ddoList().map((m,i)=>[i+1,tx(m.code),m.office,m.ddoName,m.treasury,m.att.length?'Attended':'Not attended',m.hr?'Yes':'No',m.fin?'Yes':'No',m.att.map(r=>r.name+' ('+r.role+')'+(m.att.length>1&&r.office?' - '+r.office:'')).join('; ')]);name='DDO_Status';
+  }
+  const t=[h.map(q).join(',')].concat(body.map(r=>r.map(q).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'}));a.download='IFHRMS_'+name+'_'+$('#rs').value+'.csv';a.click();
+ };
+ function poll(s,k){clearInterval(window.pl);if(!k||!ready()){$('#live').textContent='–';return}
+  const go=async()=>{if(document.hidden)return;try{const r=await jp({act:'cnt',s,key:k});if(r.ok)$('#live').textContent=r.n}catch(e){}};go();window.pl=setInterval(go,30000)}
+}
+function packSig(c){
+ const o=document.createElement('canvas');o.width=360;o.height=120;const g=o.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,360,120);g.drawImage(c,0,0,360,120);
+ let s=o.toDataURL('image/png');
+ if(s.length>40000)s=o.toDataURL('image/jpeg',0.6);
+ return s;
+}
+function jp(q,ms=7000){return new Promise((res,rej)=>{
+ const cb='cb'+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement('script');
+ const cl=()=>{clearTimeout(t);delete window[cb];sc.remove()};
+ const t=setTimeout(()=>{cl();rej(new Error('Failed timeout'))},ms);
+ window[cb]=r=>{cl();res(r)};
+ sc.onerror=()=>{cl();rej(new Error('Failed'))};
+ sc.src=API+'?'+new URLSearchParams({...q,cb}).toString();
+ document.head.appendChild(sc)})}
+async function get(s,k){
+ const r=await jp({s,key:k},20000);
+ if(!r.ok)throw new Error(r.err==='key'?'Admin Key தவறு.':'Load ஆகவில்லை.');
+ r.rows.sort((a,b)=>new Date(a.time)-new Date(b.time));return r;
+}
+async function fetchRows(s,k,manual){
+ const e=$('#rerr');if(!ready()){e.textContent='Apps Script URL set செய்யப்படவில்லை.';return}
+ if(!s)return;
+ try{e.textContent=manual?'Loading...':'';const r=await get(s,k);rows=r.rows;master=r.master||[];sessionStorage.setItem('ifk',k);
+  const tf=$('#tf'),cur=tf.value,ts=[...new Set(master.map(m=>m.treasury))].sort();
+  tf.innerHTML='<option value="">எல்லா Treasury</option>'+ts.map(t=>`<option>${esc(t)}</option>`).join('');tf.value=ts.includes(cur)?cur:'';
+  e.textContent='';draw()}
+ catch(x){e.textContent=x.message.includes('Failed')?'Network பிழை.':x.message}
+}
+function ddoList(){
+ const by={};rows.forEach(r=>(by[r.ddo]=by[r.ddo]||[]).push(r));
+ const q=($('#q').value||'').toLowerCase(),sf=$('#sf').value,tf=$('#tf').value;
+ return master.map(m=>{const a=by[m.code]||[];return{...m,att:a,hr:a.some(r=>r.role==='HR'||r.role==='Both'),fin:a.some(r=>r.role==='Finance'||r.role==='Both')}})
+  .filter(m=>(!sf||(sf==='A')===(m.att.length>0))&&(!tf||m.treasury===tf)&&[m.code,m.office,m.ddoName,m.att.map(r=>r.name).join(' ')].join(' ').toLowerCase().includes(q))
+  .sort((a,b)=>a.code.localeCompare(b.code));
+}
+const tmf=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})};
+function draw(){
+ const rsv=$('#rs').value,ss=sessions.find(x=>x.s===rsv);
+ $('#rt').textContent=rsv&&(rows.length||master.length)?(((ss&&ss.title)||(rows[0]&&rows[0].title)||'IFHRMS Training')+' · பயிற்சி நாள்: '+dlabel(rsv)):'';
+ const stat=(n,l)=>`<div class="stat"><b>${n}</b>${l}</div>`;
+ if(view===2){
+  const codes=new Set(rows.map(r=>r.ddo)),known=new Set(master.map(m=>m.code));
+  const got=master.filter(m=>codes.has(m.code)).length,tot=master.length;
+  const hrs=new Set(rows.filter(r=>r.role==='HR'||r.role==='Both').map(r=>r.ddo)),fns=new Set(rows.filter(r=>r.role==='Finance'||r.role==='Both').map(r=>r.ddo));
+  const unk=new Set(rows.filter(r=>!known.has(r.ddo)).map(r=>r.ddo)).size;
+  $('#st').innerHTML=stat(tot,'மொத்த DDO')+stat(got,'வந்தவை')+stat(tot-got,'வராதவை')+stat(tot?Math.round(got*100/tot)+'%':'–','Coverage')+stat([...hrs].filter(c=>known.has(c)).length,'HR வந்த DDO')+stat([...fns].filter(c=>known.has(c)).length,'Finance வந்த DDO')+(unk?stat(unk,'பட்டியலில் இல்லாத DDO'):'');
+  const L=ddoList();
+  $('#tb2').innerHTML=L.map((m,i)=>`<tr class="${m.att.length?'':'miss'}"><td>${i+1}</td><td>${esc(m.code)}</td><td>${esc(m.office)}</td><td>${esc(m.treasury)}</td><td><span class="pill ${m.att.length?'ok':'no'}">${m.att.length?'வந்தது':'வரவில்லை'}</span></td><td>${m.hr?'✔':'–'}</td><td>${m.fin?'✔':'–'}</td><td>${m.att.map(r=>esc(r.name)+' <small>('+esc(r.role)+')'+(m.att.length>1&&r.office?' – '+esc(r.office):'')+'</small>').join('<br>')}</td></tr>`).join('')||`<tr><td colspan="8" style="text-align:center;color:#5b716b">${master.length?'பொருந்தும் DDO இல்லை':'DDO பட்டியல் (DDO_Master) Sheet-ல் இல்லை'}</td></tr>`;
+  return;
+ }
+ const q=($('#q').value||'').toLowerCase(), rf=$('#rf').value, ef=$('#ef').value;
+ const f=rows.filter(r=>(!rf||r.role===rf)&&(!ef||(ef==='A')===!!r.by)&&[r.ddo,r.office,r.name,r.id,r.by].join(' ').toLowerCase().includes(q));
+ const n=x=>rows.filter(r=>r.role===x).length;
+ const off=new Set(rows.map(r=>r.ddo)).size, adm=rows.filter(r=>r.by).length;
+ $('#st').innerHTML=stat(rows.length,'Total')+stat(off,'Offices')+stat(n('HR'),'HR')+stat(n('Finance'),'Finance')+stat(n('Both'),'Both')+stat(adm,'Admin entry');
+ $('#tb').innerHTML=f.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.ddo)}</td><td>${esc(r.office)}</td><td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${esc(r.role)}</td><td>${esc(r.mail)}</td><td>${esc(r.mobile)}</td><td>${/^data:image\/(png|jpeg);base64,/.test(r.sig)?`<img src="${r.sig}" alt="sign">`:''}</td><td>${r.by?'<span class="pill ad">Admin: '+esc(r.by)+'</span>':'Self'}</td><td>${tmf(r.time)}</td></tr>`).join('')||'<tr><td colspan="11" style="text-align:center;color:#5b716b">இன்னும் பதிவு இல்லை</td></tr>';
+}
+</script></body></html>
